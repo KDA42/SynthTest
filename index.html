@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sound Synthesizer — FL Studio Style</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- HEADER / TRANSPORT -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎹</span>
+                <span class="logo-text">Synth<span class="logo-highlight">Studio</span></span>
+            </div>
+            <div class="transport">
+                <button class="btn btn-play" id="playBtn" title="Play / Pause">▶</button>
+                <button class="btn btn-stop" id="stopBtn" title="Stop">■</button>
+                <div class="bpm-control">
+                    <label for="bpmSlider">BPM</label>
+                    <input type="range" id="bpmSlider" min="60" max="180" value="120" step="1" />
+                    <span class="bpm-value" id="bpmDisplay">120</span>
+                </div>
+                <div class="volume-control">
+                    <label for="volumeSlider">🔊</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="80" step="1" />
+                </div>
+            </div>
+            <div class="pattern-controls">
+                <button class="btn btn-clear" id="clearBtn">✕ Clear</button>
+                <button class="btn btn-random" id="randomBtn">🎲 Random</button>
+            </div>
+        </header>
+
+        <!-- SEQUENCER GRID -->
+        <div class="sequencer-wrapper">
+            <div class="sequencer-container" id="sequencerContainer">
+                <!-- Track headers and grid cells will be rendered by JS -->
+            </div>
+        </div>
+
+        <!-- FOOTER / STATUS -->
+        <footer class="footer">
+            <div class="status">
+                <span class="status-indicator" id="statusIndicator">●</span>
+                <span id="statusText">Ready</span>
+            </div>
+            <div class="step-info">
+                Step <span id="currentStepDisplay">—</span> / 16
+            </div>
+            <div class="track-info">
+                <span id="trackCountDisplay">8 tracks</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
